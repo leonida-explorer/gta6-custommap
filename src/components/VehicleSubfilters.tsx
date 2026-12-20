@@ -3,7 +3,7 @@
 import { For, Show } from "solid-js";
 import { useApp } from "../state";
 import { lang } from "../i18n";
-import { hidden, NO_SET, setHiddenKeys, vehicleInfo, VEHICLE_KIND, VTYPES, type VType } from "../vehicleTypes";
+import { hidden, NO_SET, setHiddenKeys, vehicleInfo, VTYPES, type VType } from "../vehicleTypes";
 
 const TR = lang === "tr";
 const TYPE_NAME: Record<VType, string> = TR
@@ -21,20 +21,22 @@ const TX = TR
     }
   : { title: "Sub-filters", type: "Type", set: "Set", noSet: "No set", all: "All", none: "None", only: "only" };
 
-export function VehicleSubfilters() {
+export function VehicleSubfilters(props: { kind: string }) {
   const app = useApp();
-  const vehicles = app.data.items.filter((it) => it.kind === VEHICLE_KIND);
+  const kind = props.kind; // eslint-disable-line solid/reactivity -- a row never changes its category
+  const vehicles = app.data.items.filter((it) => it.kind === kind);
   const typeCount = (t: VType) => vehicles.filter((it) => vehicleInfo(it).t === t);
   const setNames = [...new Set(vehicles.map((it) => vehicleInfo(it).s).filter((s) => s !== NO_SET))].sort();
   const sets = [...setNames, NO_SET];
   const setItems = (s: string) => vehicles.filter((it) => vehicleInfo(it).s === s);
-  const typeKeys = VTYPES.filter((t) => typeCount(t).length).map((t) => `t:${t}`);
-  const setKeys = sets.map((s) => `s:${s}`);
+  const typeKeys = VTYPES.filter((t) => typeCount(t).length).map((t) => `${kind}|t:${t}`);
+  const setKeys = sets.map((s) => `${kind}|s:${s}`);
+  const withSets = setNames.length > 0;
 
   const apply = (keys: Iterable<string>) => {
     setHiddenKeys(keys);
     // Ask the map to draw its pins again; the vehicle category is switched on if it was off.
-    if (!app.state.filters.kinds.has(VEHICLE_KIND)) app.showKinds([VEHICLE_KIND], true);
+    if (!app.state.filters.kinds.has(kind)) app.showKinds([kind], true);
     app.map()?.foundChanged();
   };
   const toggle = (key: string) => {
@@ -71,9 +73,7 @@ export function VehicleSubfilters() {
     <details class="vsub">
       <summary>
         {TX.title}
-        <Show when={hidden().size}>
-          <em>{hidden().size}</em>
-        </Show>
+        <Show when={[...hidden()].filter((k) => k.startsWith(`${kind}|`)).length}>{(n) => <em>{n()}</em>}</Show>
       </summary>
       <div class="vsub-head">
         <strong>{TX.type}</strong>
@@ -86,23 +86,25 @@ export function VehicleSubfilters() {
       </div>
       <div class="vchips">
         <For each={VTYPES.filter((t) => typeCount(t).length)}>
-          {(t) => <Chip k={`t:${t}`} label={TYPE_NAME[t]} list={typeCount(t)} row={typeKeys} />}
+          {(t) => <Chip k={`${kind}|t:${t}`} label={TYPE_NAME[t]} list={typeCount(t)} row={typeKeys} />}
         </For>
       </div>
-      <div class="vsub-head">
-        <strong>{TX.set}</strong>
-        <button type="button" onClick={() => showRow(setKeys, true)}>
-          {TX.all}
-        </button>
-        <button type="button" onClick={() => showRow(setKeys, false)}>
-          {TX.none}
-        </button>
-      </div>
-      <div class="vchips">
-        <For each={sets}>
-          {(s) => <Chip k={`s:${s}`} label={s === NO_SET ? TX.noSet : s} list={setItems(s)} row={setKeys} />}
-        </For>
-      </div>
+      <Show when={withSets}>
+        <div class="vsub-head">
+          <strong>{TX.set}</strong>
+          <button type="button" onClick={() => showRow(setKeys, true)}>
+            {TX.all}
+          </button>
+          <button type="button" onClick={() => showRow(setKeys, false)}>
+            {TX.none}
+          </button>
+        </div>
+        <div class="vchips">
+          <For each={sets}>
+            {(s) => <Chip k={`${kind}|s:${s}`} label={s === NO_SET ? TX.noSet : s} list={setItems(s)} row={setKeys} />}
+          </For>
+        </div>
+      </Show>
     </details>
   );
 }

@@ -4,7 +4,12 @@
 // same way; a model this list doesn't know counts as a car.
 import { createSignal } from "solid-js";
 
-export const VEHICLE_KIND = "vehicle";
+export const VEHICLE_KIND = "vehicle"; // standout vehicles (blue pins)
+export const REQUEST_KIND = "vehicle-request"; // vehicle requests (yellow pins)
+export const SPAWN_KIND = "vehicle-spawn"; // vehicle spawns (green pins)
+/** The Vehicles group's categories, in the order they are listed. */
+export const VEHICLE_KINDS = [REQUEST_KIND, VEHICLE_KIND, SPAWN_KIND];
+export const VEHICLES_GROUP = "Vehicles";
 export type VType = "car" | "moto" | "bicycle" | "boat" | "air" | "other";
 export const VTYPES: VType[] = ["car", "moto", "bicycle", "boat", "air", "other"];
 export const NO_SET = "";
@@ -42,8 +47,8 @@ export function typeOf(name: string, description = ""): VType {
 }
 
 // --- What is hidden ----------------------------------------------------------------------------------
-// Kept per device, like the rest of the map's view. Keys: "t:<type>" and "s:<set>".
-const STORE = "fork.vehicleSubs";
+// Kept per device, like the rest of the map's view. Keys: "<kind>|t:<type>" and "<kind>|s:<set>".
+const STORE = "fork.vehicleSubs2";
 const load = (): string[] => {
   try {
     return JSON.parse(localStorage.getItem(STORE) ?? "[]") as string[];
@@ -77,9 +82,61 @@ export function vehicleInfo(it: { id: string; name: string; description?: string
 
 /** False for a standout vehicle whose type or set is switched off; true for everything else. */
 export function subVisible(it: { id: string; kind: string; name: string; description?: string }) {
-  if (it.kind !== VEHICLE_KIND) return true;
   const h = current;
-  if (!h.size) return true;
+  if (!h.size || !VEHICLE_KINDS.includes(it.kind)) return true;
   const v = vehicleInfo(it);
-  return !h.has(`t:${v.t}`) && !h.has(`s:${v.s}`);
+  return !h.has(`${it.kind}|t:${v.t}`) && !h.has(`${it.kind}|s:${v.s}`);
+}
+
+// --- The Vehicles group ------------------------------------------------------------------------------
+type Cats = {
+  groups: string[];
+  kinds: {
+    key: string;
+    name: string;
+    group: string;
+    colour: string;
+    icon: string;
+    pinnable: boolean;
+    completion?: boolean;
+  }[];
+};
+
+/**
+ * Moves the vehicle categories into their own group, before Other, as three categories by pin colour:
+ * vehicle requests (yellow), standout vehicles (blue) and vehicle spawns (green). Upstream keeps them in one
+ * Collectibles category and colours each pin by its id; the data files stay untouched.
+ */
+export function splitVehicles(cats: Cats, locations: { id: string; kind: string }[], lang: string) {
+  const tr = lang === "tr";
+  const base = cats.kinds.find((k) => k.key === VEHICLE_KIND);
+  if (!base || cats.kinds.some((k) => k.key === REQUEST_KIND)) return;
+  // The pin colour comes from the id: vehicle-request-* yellow, standout-vehicle-* blue, vehicle-spawn-* green.
+  for (const it of locations)
+    if (it.kind === VEHICLE_KIND)
+      it.kind = it.id.startsWith("vehicle-request")
+        ? REQUEST_KIND
+        : it.id.startsWith("vehicle-spawn")
+          ? SPAWN_KIND
+          : VEHICLE_KIND;
+  const other = cats.groups.indexOf("Other");
+  cats.groups.splice(other < 0 ? cats.groups.length : other, 0, VEHICLES_GROUP);
+  const made = [
+    {
+      ...base,
+      key: REQUEST_KIND,
+      name: tr ? "Sarı · Araç teslimatları" : "Yellow · Vehicle requests",
+      colour: "#ffd166",
+      completion: false,
+    },
+    { ...base, name: tr ? "Mavi · Özel araçlar" : "Blue · Standout vehicles", colour: "#4cc9f0" },
+    {
+      ...base,
+      key: SPAWN_KIND,
+      name: tr ? "Yeşil · Araç noktaları" : "Green · Vehicle spots",
+      colour: "#52b788",
+      completion: false,
+    },
+  ].map((k) => ({ ...k, group: VEHICLES_GROUP }));
+  cats.kinds.splice(cats.kinds.indexOf(base), 1, ...made);
 }

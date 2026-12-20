@@ -3,6 +3,7 @@ import type { Kind } from "../data";
 import { ALL_TAB, GUIDES_TAB, useApp } from "../state";
 import { GuidePanel } from "./GuidePanel";
 import { VehicleSubfilters } from "./VehicleSubfilters"; // fork
+import { VEHICLE_KINDS } from "../vehicleTypes"; // fork
 import { ChevronIcon } from "./icons";
 import { t } from "../i18n";
 
@@ -159,7 +160,7 @@ function Group(props: { group: string }) {
         {(kind) => (
           <>
             <CategoryRow kind={kind} />
-            {kind.key === "vehicle" && <VehicleSubfilters />}
+            {VEHICLE_KINDS.includes(kind.key) && <VehicleSubfilters kind={kind.key} />}
           </>
         )}
       </For>

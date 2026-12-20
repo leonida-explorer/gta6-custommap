@@ -1,3 +1,4 @@
+import { splitVehicles, VEHICLE_KINDS } from "./vehicleTypes"; // fork
 import { districtAt } from "./geo.ts";
 import { mergePlaces } from "./merge.ts";
 import { lang } from "./i18n.ts";
@@ -125,7 +126,12 @@ export async function loadData() {
           return NO_L10N;
         }),
   ]);
-  const kindList: Kind[] = cats.kinds.map((k) => ({ ...k, name: l10n.kinds?.[k.key] || k.name, orig: k.name }));
+  splitVehicles(cats, locations, lang); // fork: a Vehicles group with yellow, blue and green categories
+  const kindList: Kind[] = cats.kinds.map((k) => ({
+    ...k,
+    name: (VEHICLE_KINDS.includes(k.key) ? "" : l10n.kinds?.[k.key]) || k.name,
+    orig: k.name,
+  }));
   const catBy: Record<string, Kind> = Object.fromEntries(kindList.map((k) => [k.key, k]));
   const pinNames = new Set(pinList);
   const { items: all, merged } = mergePlaces(locations, places);
