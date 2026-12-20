@@ -1,0 +1,15 @@
+HTTP/2 206 
+date: Sun, 20 Dec 2026 21:11:57 GMT
+content-type: application/zip
+content-length: 1
+content-range: bytes 0-0/16625990
+accept-ranges: bytes
+cache-control: public, max-age=31536000, immutable
+content-disposition: attachment; filename="gta6-map-tiles.zip"
+etag: "971a0450d6f173f64833ebb231c256e9"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0fx5%2FEwFrHm4VnlTVJIFRS2OqnKRCrV3F0ouDtgpY69CMPvI5Aa9%2BURj3wl0nQVDsB70TmV2TAkoIi0%2Fr7AKYW6HLJs1YGsAQ7c0Bm6P24QBF88%2BqRuxA9w0MRIITyWX0UMk7Q%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6d1a4760845f7db-LAX
+alt-svc: h3=":443"; ma=86400
+

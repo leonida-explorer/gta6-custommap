@@ -1,0 +1,2001 @@
+{
+ "title": "Leonida base map",
+ "attribution": "Rendered from the game files (GTA VI pause-map geometry, levels.rpf maptile_3d01_* meshes; labels from data.rpf map_data)",
+ "source": "game pause-map geometry (maptile_3d01_* drawables, shader \"minimap\"), rendered top-down by map_build.py; colours are ours",
+ "world_axes": "RAGE world metres: +x east, +y north, z up (z ignored for the map)",
+ "tile_size": 256,
+ "min_zoom": 0,
+ "max_native_zoom": 6,
+ "max_zoom_suggested": 8,
+ "tile_url": "tiles/{z}/{x}/{y}.png",
+ "tile_scheme": "xyz (y = row from the top/north)",
+ "metres_per_pixel_by_zoom": {
+  "0": 96.0,
+  "1": 48.0,
+  "2": 24.0,
+  "3": 12.0,
+  "4": 6.0,
+  "5": 3.0,
+  "6": 1.5
+ },
+ "tiles_by_zoom": {
+  "6": {
+   "cols": 56,
+   "rows": 64
+  },
+  "5": {
+   "cols": 28,
+   "rows": 32
+  },
+  "4": {
+   "cols": 14,
+   "rows": 16
+  },
+  "3": {
+   "cols": 7,
+   "rows": 8
+  },
+  "2": {
+   "cols": 4,
+   "rows": 4
+  },
+  "1": {
+   "cols": 2,
+   "rows": 2
+  },
+  "0": {
+   "cols": 1,
+   "rows": 1
+  }
+ },
+ "frame": {
+  "x0": -14336.0,
+  "y_top": 13312.0,
+  "size_m": 24576.0,
+  "canvas_width_m": 21504.0,
+  "canvas_height_m": 24576.0,
+  "note": "game's own map canvas (data.rpf map_data struct 44c580df): origin (-14336, 13312), 21504 x 24576 m"
+ },
+ "world_bounds": {
+  "x_min": -14336.0,
+  "x_max": 7168.0,
+  "y_min": -11264.0,
+  "y_max": 13312.0
+ },
+ "transform": {
+  "zoom0_pixel": "px = (x - x0) / 96 ; py = (y_top - y) / 96   (zoom-0 pixels, 256 px = 24576 m)",
+  "pixel_at_zoom": "multiply zoom-0 pixels by 2**z",
+  "affine_world_to_zoom0_px": [
+   [
+    0.010416666666666666,
+    0,
+    149.33333333333334
+   ],
+   [
+    0,
+    -0.010416666666666666,
+    138.66666666666666
+   ]
+  ],
+  "leaflet_crs": "L.extend({}, L.CRS.Simple, {transformation: new L.Transformation(1/96, 14336/96, -1/96, 13312/96)}) -> then a pin is L.marker([y, x]) with game x, y directly",
+  "leaflet_bounds_latlng": [
+   [
+    -11264.0,
+    -14336.0
+   ],
+   [
+    13312.0,
+    7168.0
+   ]
+  ],
+  "overview_png": "overview.png is zoom 3 (12 m/px): px = (x + 14336) / 12, py = (13312 - y) / 12"
+ },
+ "calibration": "see calibration.json / staging/eegg-pipeline/notes/map.md",
+ "labels": [
+  {
+   "name": "Leonida",
+   "x": -3157.8,
+   "y": 1850.7,
+   "z": 100.0,
+   "kind": "state",
+   "min_zoom": 0,
+   "label_hash": "f060edf5",
+   "style_key": 2249220043,
+   "game_zoom": [
+    0.009999999776482582,
+    0.03999999910593033
+   ]
+  },
+  {
+   "name": "Kelly County",
+   "x": -5181.8,
+   "y": 3483.1,
+   "z": 63.5,
+   "kind": "county",
+   "min_zoom": 1,
+   "label_hash": "ca5fa335",
+   "style_key": 3638264472,
+   "game_zoom": [
+    0.009999999776482582,
+    0.04500000178813934
+   ]
+  },
+  {
+   "name": "Leonard County",
+   "x": -1047.0,
+   "y": 4188.8,
+   "z": 32.3,
+   "kind": "county",
+   "min_zoom": 1,
+   "label_hash": "7afd4b35",
+   "style_key": 3638264472,
+   "game_zoom": [
+    0.009999999776482582,
+    0.04500000178813934
+   ]
+  },
+  {
+   "name": "Lummox County",
+   "x": -3268.6,
+   "y": 7125.5,
+   "z": 105.4,
+   "kind": "county",
+   "min_zoom": 1,
+   "label_hash": "4fb5b74a",
+   "style_key": 3638264472,
+   "game_zoom": [
+    0.009999999776482582,
+    0.04500000178813934
+   ]
+  },
+  {
+   "name": "Mariana County",
+   "x": -4996.3,
+   "y": -3842.2,
+   "z": 77.8,
+   "kind": "county",
+   "min_zoom": 1,
+   "label_hash": "34c7479f",
+   "style_key": 3638264472,
+   "game_zoom": [
+    0.009999999776482582,
+    0.04500000178813934
+   ]
+  },
+  {
+   "name": "Vice-Dale County",
+   "x": -52.1,
+   "y": -198.7,
+   "z": 18.0,
+   "kind": "county",
+   "min_zoom": 1,
+   "label_hash": "3dfee6ff",
+   "style_key": 3638264472,
+   "game_zoom": [
+    0.009999999776482582,
+    0.04500000178813934
+   ]
+  },
+  {
+   "name": "North Kelly County",
+   "x": -3709.0,
+   "y": 5415.0,
+   "z": 42.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "2508e837",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "South Kelly County",
+   "x": -5614.0,
+   "y": 820.0,
+   "z": 10.3,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "ee888a3e",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "North Leonard County",
+   "x": -2124.0,
+   "y": 5641.0,
+   "z": 6.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "d2c59fee",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "South Leonard County",
+   "x": -2056.0,
+   "y": 2215.0,
+   "z": 6.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "911f639d",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "North Mariana County",
+   "x": -4692.0,
+   "y": -860.0,
+   "z": 6.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "04dd6ba1",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "Grassrivers",
+   "x": -4506.0,
+   "y": -2527.0,
+   "z": 1.6,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "f8664824",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "East Lummox County",
+   "x": -1511.0,
+   "y": 7660.0,
+   "z": 10.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "c5d26d93",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "South West Lummox County",
+   "x": -5256.0,
+   "y": 6480.0,
+   "z": 210.0,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "88b770a7",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "South Vice-Dale County",
+   "x": -2162.0,
+   "y": -2730.0,
+   "z": 3.5,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "98d3a2e8",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "West Vice-Dale County",
+   "x": -4277.0,
+   "y": -15.0,
+   "z": 3.5,
+   "kind": "subcounty",
+   "min_zoom": 2,
+   "label_hash": "bb7b97e7",
+   "style_key": 384947247,
+   "game_zoom": [
+    0.04500000178813934,
+    0.14000000059604645
+   ]
+  },
+  {
+   "name": "Port Gellhorn",
+   "x": -6564.2,
+   "y": 3960.2,
+   "z": 7.4,
+   "kind": "city",
+   "min_zoom": 2,
+   "label_hash": "9d36ae72",
+   "style_key": 4085683193,
+   "game_zoom": [
+    0.05000000074505806,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Hamlet",
+   "x": -2736.7,
+   "y": -3242.5,
+   "z": 4.8,
+   "kind": "city",
+   "min_zoom": 2,
+   "label_hash": "3449f4d2",
+   "style_key": 4085683193,
+   "game_zoom": [
+    0.05000000074505806,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "VCIA",
+   "x": -2632.6,
+   "y": -672.2,
+   "z": 4.0,
+   "kind": "city",
+   "min_zoom": 2,
+   "label_hash": "56479f41",
+   "style_key": 4085683193,
+   "game_zoom": [
+    0.05000000074505806,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Vice Beach",
+   "x": 1272.3,
+   "y": 1182.3,
+   "z": 2.0,
+   "kind": "city",
+   "min_zoom": 1,
+   "label_hash": "a9537b8b",
+   "style_key": 321686053,
+   "game_zoom": [
+    0.05000000074505806,
+    0.10000000149011612
+   ]
+  },
+  {
+   "name": "Vice City",
+   "x": -979.0,
+   "y": 564.0,
+   "z": 18.0,
+   "kind": "city",
+   "min_zoom": 1,
+   "label_hash": "2c0dfe83",
+   "style_key": 321686053,
+   "game_zoom": [
+    0.05000000074505806,
+    0.10000000149011612
+   ]
+  },
+  {
+   "name": "Mile Zero Air Station",
+   "x": -7010.0,
+   "y": -6580.0,
+   "z": 1.5,
+   "kind": "city",
+   "min_zoom": 2,
+   "label_hash": "a060f298",
+   "style_key": 4085683193,
+   "game_zoom": [
+    0.05000000074505806,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Ambrosia",
+   "x": -2835.2,
+   "y": 3969.3,
+   "z": 21.7,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "36f4173e",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Belville",
+   "x": -1240.8,
+   "y": 3056.4,
+   "z": 15.5,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "cdca5611",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Bonanza",
+   "x": -3980.5,
+   "y": 8423.2,
+   "z": 3.5,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "95228f71",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Capri",
+   "x": -6917.0,
+   "y": 200.9,
+   "z": 13.1,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "60e39d50",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Draper Island",
+   "x": -7523.9,
+   "y": 4934.5,
+   "z": 5.3,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "4cec5455",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Grayson",
+   "x": -5628.0,
+   "y": 6811.0,
+   "z": 14.1,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "315dea54",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Key Lento",
+   "x": -2493.3,
+   "y": -6145.8,
+   "z": 0.5,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "1648c4d5",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Millport",
+   "x": -1313.3,
+   "y": 6484.6,
+   "z": 35.4,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "3a23e5f9",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Southwind",
+   "x": -6363.9,
+   "y": -6400.0,
+   "z": 2.0,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "77e6ffe0",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Waning Sands",
+   "x": -182.0,
+   "y": 4553.1,
+   "z": 1.6,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "99240d99",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Watson Bay",
+   "x": -4723.7,
+   "y": -3315.3,
+   "z": 1.5,
+   "kind": "town",
+   "min_zoom": 2,
+   "label_hash": "da21c37f",
+   "style_key": 4150491568,
+   "game_zoom": [
+    0.05999999865889549,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Abismo Key",
+   "x": -4493.7,
+   "y": -7306.3,
+   "z": 3.4,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "eb967610",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Buckskin Swamp",
+   "x": -3887.0,
+   "y": 1216.3,
+   "z": 2.2,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "e4a8b377",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Belpoint",
+   "x": -8551.2,
+   "y": -106.2,
+   "z": 2.0,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "15dd2170",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Bobcat Key",
+   "x": -6281.7,
+   "y": -2148.6,
+   "z": 1.6,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "ceab92e1",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Corsair Key",
+   "x": -944.9,
+   "y": -4053.9,
+   "z": 2.0,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "8c5600d7",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Crude Islands",
+   "x": -8445.3,
+   "y": 2306.6,
+   "z": 0.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "d2b5acb9",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Emerald Springs",
+   "x": -3777.6,
+   "y": 2615.3,
+   "z": 38.4,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "e791b84c",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Featherstone Islands",
+   "x": -5527.5,
+   "y": 8145.0,
+   "z": 6.8,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "f5bd818d",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Frampton Islands",
+   "x": -1672.4,
+   "y": 8270.4,
+   "z": 1.6,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "40200ed8",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Frogswater",
+   "x": -4522.9,
+   "y": 4220.1,
+   "z": 31.6,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "611c48fe",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Gellhorn",
+   "x": -5919.9,
+   "y": 2170.3,
+   "z": 81.3,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "d49d99bd",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Hyde Island",
+   "x": -2551.8,
+   "y": 8916.2,
+   "z": 1.6,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "9a956a53",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Little Hardin Island",
+   "x": 485.1,
+   "y": 5892.7,
+   "z": 4.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "13583183",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Manifest Canyon",
+   "x": -5432.0,
+   "y": 5202.2,
+   "z": 84.4,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "6fb6913c",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Maroon Key",
+   "x": -4407.5,
+   "y": -6794.0,
+   "z": 1.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "5d8b29ec",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Moreau",
+   "x": -3537.3,
+   "y": 7876.5,
+   "z": 96.4,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "b656ba05",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Mount Kalaga National Park",
+   "x": -3803.8,
+   "y": 6464.5,
+   "z": 221.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "a190ad96",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Permit Keys",
+   "x": -5807.2,
+   "y": -6231.8,
+   "z": 1.4,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "5c0a908d",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Richard Barebone State Park",
+   "x": -208.0,
+   "y": 5663.0,
+   "z": 11.2,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "9a6c9c60",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Riquezas Keys",
+   "x": -7996.4,
+   "y": -5923.6,
+   "z": 0.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "c31cbf37",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Saint Attaway Islands",
+   "x": -3240.0,
+   "y": 8627.5,
+   "z": 1.0,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "c2fb951b",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Sandbars",
+   "x": -9205.2,
+   "y": 2979.7,
+   "z": 0.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "9a6b339b",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Shoeless Keys",
+   "x": -2296.0,
+   "y": -4824.0,
+   "z": 1.2,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "2fa4c8df",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Wild Hog Point",
+   "x": -7549.0,
+   "y": 3257.8,
+   "z": 5.8,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "9ff78274",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Zephyr Islands",
+   "x": -7244.0,
+   "y": 5846.0,
+   "z": 2.5,
+   "kind": "area",
+   "min_zoom": 3,
+   "label_hash": "06c7bd9e",
+   "style_key": 585780812,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Balsero",
+   "x": -2316.9,
+   "y": 1014.0,
+   "z": 3.8,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "b12a0a24",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Bayside",
+   "x": -292.1,
+   "y": 1424.8,
+   "z": 2.2,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "ece4ee09",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Catalan Key",
+   "x": -164.4,
+   "y": -2019.1,
+   "z": 3.2,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "3997008b",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Crosstown",
+   "x": -721.8,
+   "y": 922.0,
+   "z": 2.7,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "9f251dd8",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Dalton Island",
+   "x": 1826.5,
+   "y": -1312.2,
+   "z": 5.0,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "1f384860",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Decor District",
+   "x": -159.9,
+   "y": 2205.4,
+   "z": 2.2,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "7cf3687b",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Downtown",
+   "x": -508.3,
+   "y": 20.8,
+   "z": 2.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "66a2e17c",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Gloriana Key",
+   "x": 846.1,
+   "y": -1554.1,
+   "z": 5.0,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "e313341f",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "La Perle",
+   "x": -914.2,
+   "y": 1549.9,
+   "z": 3.4,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "5d863fbe",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Leaf Links",
+   "x": 640.0,
+   "y": 2508.4,
+   "z": 3.5,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "929d2ead",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Little Cuba",
+   "x": -1248.2,
+   "y": 127.3,
+   "z": 5.0,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "9fed6cde",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Ocean Beach",
+   "x": 1784.0,
+   "y": 494.3,
+   "z": 2.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "affb0292",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Peacock Bay",
+   "x": -1160.1,
+   "y": -1959.0,
+   "z": 2.8,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "c2fcf989",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Port Vice City",
+   "x": 748.0,
+   "y": -546.4,
+   "z": 5.0,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "6a0fc78f",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Rialto Islands",
+   "x": 521.8,
+   "y": 1370.0,
+   "z": 2.4,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "f6637ad6",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Rockridge",
+   "x": -1287.0,
+   "y": 882.2,
+   "z": 4.4,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "268e4438",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Salton",
+   "x": -1821.5,
+   "y": 2.7,
+   "z": 2.5,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "97b6d840",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Southside",
+   "x": -1837.5,
+   "y": -2135.3,
+   "z": 4.3,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "317ca4dc",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Starfish Island",
+   "x": 778.0,
+   "y": 468.0,
+   "z": 4.2,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "11bc6333",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Stockyard",
+   "x": -341.3,
+   "y": 1891.3,
+   "z": 2.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "817ef811",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Tequesta",
+   "x": -913.6,
+   "y": -1090.5,
+   "z": 2.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "dd9856dc",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Tequesta Retreat",
+   "x": -163.1,
+   "y": -1065.1,
+   "z": 4.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "a61a9b22",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Washington Beach",
+   "x": 1756.0,
+   "y": 1996.0,
+   "z": 4.3,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "8cdbac58",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Waxman Island",
+   "x": 593.2,
+   "y": 113.4,
+   "z": 1.6,
+   "kind": "district",
+   "min_zoom": 3,
+   "label_hash": "234881b8",
+   "style_key": 2113677618,
+   "game_zoom": [
+    0.10000000149011612,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Atlantic Island",
+   "x": 855.0,
+   "y": 2954.0,
+   "z": 5.8,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "95500196",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Big Pine",
+   "x": -5100.0,
+   "y": -1675.0,
+   "z": 1.6,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "63d03824",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Bluegrass",
+   "x": -2630.0,
+   "y": -2014.0,
+   "z": 3.3,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "78ca6a16",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Boone Speedway",
+   "x": -3085.0,
+   "y": -3410.0,
+   "z": 5.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "abb78c4e",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Breakwater Quarry",
+   "x": -3906.0,
+   "y": -981.0,
+   "z": 8.7,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "101db884",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Casanova Island",
+   "x": 863.0,
+   "y": 1332.0,
+   "z": 3.8,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "ee0d1e4b",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Catalan Island",
+   "x": 218.0,
+   "y": 1193.0,
+   "z": 3.8,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "8042be60",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Dawson Dam",
+   "x": -2847.0,
+   "y": 6868.0,
+   "z": 120.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "a3ead484",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Flamingo Island",
+   "x": 1070.0,
+   "y": 3064.0,
+   "z": 5.6,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "072cd6ad",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Gellhorn Raceway",
+   "x": -6844.0,
+   "y": 1925.0,
+   "z": 24.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "3bd8c7c1",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "MacAlister Gold Mine",
+   "x": -4121.0,
+   "y": 7835.0,
+   "z": 83.5,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "d04643a3",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Goose Key",
+   "x": -7010.0,
+   "y": -6680.0,
+   "z": 1.4,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "f1808684",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Leonida State Prison",
+   "x": -5162.0,
+   "y": 1670.0,
+   "z": 30.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "9f3676b4",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Oldby Island",
+   "x": 1584.0,
+   "y": 1698.0,
+   "z": 3.2,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "236396fc",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Mount Hailes Club",
+   "x": -1039.0,
+   "y": 5389.0,
+   "z": 3.2,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "a144252d",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Panos Plaza",
+   "x": -284.1,
+   "y": 710.4,
+   "z": 1.8,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "e8493038",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Peacock Estates",
+   "x": -1233.1,
+   "y": -2554.0,
+   "z": 2.4,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "7556bed5",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Pelican Valley",
+   "x": -3726.0,
+   "y": -4048.0,
+   "z": 1.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "45f3c01a",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Penmarch Isle",
+   "x": 1058.0,
+   "y": 2011.0,
+   "z": 3.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "56f88783",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Salton Memorial Island",
+   "x": 795.0,
+   "y": 924.0,
+   "z": 4.0,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "1ba15aee",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Tallaloko",
+   "x": -1852.0,
+   "y": 7342.0,
+   "z": 27.7,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "f591cd16",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "T.H. Power Station",
+   "x": -1544.0,
+   "y": -3586.0,
+   "z": 5.7,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "eef73acf",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Vespucci Island",
+   "x": 535.0,
+   "y": 1248.0,
+   "z": 3.8,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "7ee80ea1",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Vinewood Beach",
+   "x": 605.0,
+   "y": 4426.0,
+   "z": 0.5,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "3bfc3502",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Washington Island",
+   "x": 1436.0,
+   "y": 2196.0,
+   "z": 5.2,
+   "kind": "landmark",
+   "min_zoom": 4,
+   "label_hash": "4e6f9d4e",
+   "style_key": 558953036,
+   "game_zoom": [
+    0.15000000596046448,
+    0.30000001192092896
+   ]
+  },
+  {
+   "name": "Atlantic Ocean",
+   "x": 3159.5,
+   "y": 1125.9,
+   "z": 0.3,
+   "kind": "ocean",
+   "min_zoom": 1,
+   "label_hash": "8783f075",
+   "style_key": 4257604266,
+   "game_zoom": [
+    0.009999999776482582,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Gulf of Leonida",
+   "x": -9826.4,
+   "y": 1154.0,
+   "z": 0.3,
+   "kind": "ocean",
+   "min_zoom": 1,
+   "label_hash": "0d6a039d",
+   "style_key": 4257604266,
+   "game_zoom": [
+    0.009999999776482582,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Leonida Straits",
+   "x": -2604.0,
+   "y": -8400.0,
+   "z": 0.3,
+   "kind": "ocean",
+   "min_zoom": 1,
+   "label_hash": "93faa737",
+   "style_key": 4257604266,
+   "game_zoom": [
+    0.009999999776482582,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Borrachero Sound",
+   "x": -8053.7,
+   "y": 2705.0,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "58bb28c1",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Capri Sound",
+   "x": -7980.8,
+   "y": 793.8,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "9972ac7c",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Catalan Bay",
+   "x": 854.9,
+   "y": -982.8,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "71344fac",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Draper Bay",
+   "x": -7382.5,
+   "y": 4272.5,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "0c31f132",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Gambit Bay",
+   "x": -2600.2,
+   "y": -5267.7,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "a8854f4b",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Lake Tallaloko",
+   "x": -1613.1,
+   "y": 7086.4,
+   "z": 30.0,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "e9956664",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Lake Leonida",
+   "x": -1913.7,
+   "y": 4879.0,
+   "z": 20.0,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "da77561d",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Leonida Bay",
+   "x": -5849.3,
+   "y": -4811.3,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "ec508094",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Millport Basin",
+   "x": -126.6,
+   "y": 6573.0,
+   "z": 31.0,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "9efd8fbd",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Moreau River",
+   "x": -2662.1,
+   "y": 8235.5,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "859ea5d8",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Okchiloha Bay",
+   "x": -4434.3,
+   "y": 8687.6,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "b2952439",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Partridge Bay",
+   "x": -2015.6,
+   "y": 8819.2,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "6d0d68b0",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "San Malo Bay",
+   "x": -6056.1,
+   "y": 6924.3,
+   "z": 0.3,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "e76dc1f9",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Tola Bay",
+   "x": -6152.1,
+   "y": -1569.7,
+   "z": 2.0,
+   "kind": "water",
+   "min_zoom": 3,
+   "label_hash": "4abafbda",
+   "style_key": 838826452,
+   "game_zoom": [
+    0.04500000178813934,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Bobcat Bight",
+   "x": -6931.9,
+   "y": -1099.6,
+   "z": 0.3,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "d34582bb",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Cottonmouth Lake",
+   "x": -3481.1,
+   "y": -4807.5,
+   "z": 0.4,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "9916029e",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Emerald River",
+   "x": -4436.4,
+   "y": 1868.4,
+   "z": 5.4,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "3059b583",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Gullet Marsh",
+   "x": -3717.0,
+   "y": -3771.0,
+   "z": 0.4,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "e0c41b42",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Kalaga Reservoir",
+   "x": -2890.9,
+   "y": 6714.0,
+   "z": 109.5,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "3d0a6178",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Leith River",
+   "x": 199.8,
+   "y": 4335.2,
+   "z": 2.0,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "c6881960",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Nehrling River",
+   "x": -5770.0,
+   "y": -400.0,
+   "z": 1.3,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "f409f001",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Pelican River",
+   "x": -4118.3,
+   "y": -3342.4,
+   "z": 0.3,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "f3ac7729",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Peregrine Bay",
+   "x": -1393.5,
+   "y": -4189.4,
+   "z": 0.3,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "38fe9e47",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Three Toe Lake",
+   "x": -3896.7,
+   "y": -369.1,
+   "z": 2.0,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "6a7dfb7c",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Tortoise Lake",
+   "x": -6530.6,
+   "y": 338.2,
+   "z": 2.0,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "4a0f7ad0",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  },
+  {
+   "name": "Wetman Bay",
+   "x": -4247.9,
+   "y": -4572.3,
+   "z": 0.3,
+   "kind": "water_small",
+   "min_zoom": 4,
+   "label_hash": "075183d8",
+   "style_key": 600431977,
+   "game_zoom": [
+    0.07500000298023224,
+    0.20000000298023224
+   ]
+  }
+ ],
+ "label_kinds_note": "kind and min_zoom are ours (from the game label style); game_zoom = the game style's two zoom numbers"
+}
