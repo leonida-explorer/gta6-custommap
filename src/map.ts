@@ -1,5 +1,6 @@
 // The map itself: MapLibre GL, drawn on the GPU and driven imperatively. The Solid UI talks to it
 // through the controller createMap() returns; nothing in here knows about Solid.
+import { subVisible } from "./vehicleTypes"; // fork: vehicle sub-filters
 import {
   AttributionControl,
   GeoJSONSource,
@@ -309,6 +310,7 @@ export async function createMap(o: MapOptions) {
   const inEdition = (it: Item, f: Filters) => !(f.hideUltimate && it.edition === "ultimate");
   const visible = (it: Item) =>
     filters.kinds.has(it.kind) &&
+    subVisible(it) &&
     inDistrict(it, filters) &&
     inEdition(it, filters) &&
     !(filters.hideFound && o.isFound(it.id));
@@ -983,7 +985,12 @@ export async function createMap(o: MapOptions) {
       const target = items
         .filter(
           (x) =>
-            x.kind === it.kind && x.id !== it.id && !o.isFound(x.id) && inDistrict(x, filters) && inEdition(x, filters),
+            x.kind === it.kind &&
+            x.id !== it.id &&
+            !o.isFound(x.id) &&
+            subVisible(x) &&
+            inDistrict(x, filters) &&
+            inEdition(x, filters),
         )
         .sort((a, b) => d(a) - d(b))[0];
       if (target) controller.focus(target.id);
@@ -1013,6 +1020,7 @@ export async function createMap(o: MapOptions) {
       const shown = items.filter(
         (it) =>
           f.kinds.has(it.kind) &&
+          subVisible(it) &&
           inDistrict(it, f) &&
           inEdition(it, f) &&
           !(f.hideFound && o.isFound(it.id)) &&

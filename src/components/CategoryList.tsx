@@ -2,6 +2,7 @@ import { createEffect, For, Show } from "solid-js";
 import type { Kind } from "../data";
 import { ALL_TAB, GUIDES_TAB, useApp } from "../state";
 import { GuidePanel } from "./GuidePanel";
+import { VehicleSubfilters } from "./VehicleSubfilters"; // fork
 import { ChevronIcon } from "./icons";
 import { t } from "../i18n";
 
@@ -154,7 +155,14 @@ function Group(props: { group: string }) {
           }
         />
       </summary>
-      <For each={kinds()}>{(kind) => <CategoryRow kind={kind} />}</For>
+      <For each={kinds()}>
+        {(kind) => (
+          <>
+            <CategoryRow kind={kind} />
+            {kind.key === "vehicle" && <VehicleSubfilters />}
+          </>
+        )}
+      </For>
     </details>
   );
 }
