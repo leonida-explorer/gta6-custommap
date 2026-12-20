@@ -96,3 +96,12 @@
 .vchip.off .vchip-main {
   text-decoration: line-through;
 }
+
+/* fork: the base map switch has a third option (Game); keep it on one line. */
+.bar .seg label {
+  white-space: nowrap;
+}
+.menu a.item {
+  color: var(--teal);
+  text-decoration: none;
+}

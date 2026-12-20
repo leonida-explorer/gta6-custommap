@@ -1,7 +1,7 @@
 // The map's state lives in the query string so any view can be shared or embedded.
 // README has the parameter table; keep the two in step.
 
-export type Style = "night" | "day";
+export type Style = "night" | "day" | "game"; // fork: "game", the imported pause map
 export type Filters = {
   style: Style;
   kinds: Set<string>;
@@ -17,7 +17,7 @@ export function readUrl(search: string, knownKinds: Set<string>, defaultKinds: s
   const p = new URLSearchParams(search);
   const view = p.get("view")?.split("/").map(Number);
   const filters: Filters = {
-    style: p.get("style") === "day" ? "day" : "night",
+    style: p.get("style") === "day" ? "day" : p.get("style") === "game" ? "game" : "night",
     kinds: p.has("kinds") ? readKinds(p.get("kinds")!, knownKinds, defaultKinds) : new Set(defaultKinds),
     labels: p.get("labels") !== "0",
     hideFound: p.get("hidefound") === "1",

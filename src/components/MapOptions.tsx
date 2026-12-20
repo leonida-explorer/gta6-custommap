@@ -5,10 +5,13 @@ import { copy } from "../copy";
 import { t } from "../i18n";
 import { MoreMenu } from "./PanelFooter";
 import { OfflineDownload } from "./OfflineDownload"; // fork
+import { GameMapImport, GAME_TEXT } from "./GameMapImport"; // fork
+import { hasGameMap } from "../gameMap"; // fork
 
 const STYLES: { value: Style; label: () => string }[] = [
   { value: "night", label: () => t("night") },
   { value: "day", label: () => t("day") },
+  { value: "game", label: () => GAME_TEXT.label }, // fork: works once the game map is imported
 ];
 
 /**
@@ -23,6 +26,20 @@ export function MapOptions() {
     return t("districtProgress", { got: p.got, total: p.total });
   };
   const hiding = () => Number(app.state.filters.hideFound) + Number(!!app.state.filters.hideUltimate);
+  // fork: the game map needs its tiles on the device; without them, open the menu where they are imported.
+  const pickStyle = async (style: Style, el: HTMLInputElement) => {
+    if (style === "game" && !(await hasGameMap())) {
+      el.checked = false;
+      document.getElementById("options-menu")?.showPopover();
+      document.getElementById("game-map-import")?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    app.setFilters({ style });
+  };
+  if (app.state.filters.style === "game")
+    void hasGameMap().then((ok) => {
+      if (!ok) app.setFilters({ style: "night" });
+    });
   return (
     <div class="bar">
       <div class="seg" role="radiogroup" aria-label={t("baseMap")}>
@@ -34,7 +51,7 @@ export function MapOptions() {
                 name="style"
                 value={s.value}
                 checked={app.state.filters.style === s.value}
-                onChange={() => app.setFilters({ style: s.value })}
+                onChange={(e) => void pickStyle(s.value, e.currentTarget)}
               />{" "}
               {s.label()}
             </label>
@@ -96,6 +113,8 @@ export function MapOptions() {
         </button>
         <hr />
         <OfflineDownload />
+        <hr />
+        <GameMapImport />
       </div>
       <div class="menu more-menu" id="more-menu" popover>
         <MoreMenu />

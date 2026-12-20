@@ -1,6 +1,7 @@
 // The map itself: MapLibre GL, drawn on the GPU and driven imperatively. The Solid UI talks to it
 // through the controller createMap() returns; nothing in here knows about Solid.
 import { subVisible } from "./vehicleTypes"; // fork: vehicle sub-filters
+import { GAME_TILE_URL } from "./gameMap"; // fork: the game's pause map as a base map
 import {
   AttributionControl,
   GeoJSONSource,
@@ -417,7 +418,8 @@ export async function createMap(o: MapOptions) {
     })),
   };
 
-  const tileUrl = (style: string) => `${new URL("gtatile", BASE).href}/${style}/{z}/{x}/{y}`;
+  const tileUrl = (style: string) =>
+    style === "game" ? GAME_TILE_URL : `${new URL("gtatile", BASE).href}/${style}/{z}/{x}/{y}`; // fork: game map
   const attribution = `<a href="${REPO_URL}" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="${LICENSE_URL}" target="_blank" rel="noopener">CC BY 4.0</a>)`;
   const hovered = (on: number, off: number): ExpressionSpecification => [
     "case",
