@@ -1,0 +1,38 @@
+name: Probe game map source
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          mkdir out && cd out
+          Z=https://www.leonidapedia.wiki/media/downloads/maps/map-tiles-5f17dab198.zip
+          L=https://www.leonidapedia.wiki/media/downloads/data/map-layers-0121494c38.zip
+          curl -sS -D zip-headers.txt -o /dev/null -H "Origin: https://leonida-explorer.github.io" -r 0-0 "$Z" || true
+          curl -sS -X OPTIONS -D zip-preflight.txt -o /dev/null -H "Origin: https://leonida-explorer.github.io" -H "Access-Control-Request-Method: GET" "$Z" || true
+          curl -sSL -o tiles.zip "$Z" && ls -la tiles.zip > sizes.txt
+          unzip -l tiles.zip | head -40 > tiles-list.txt; unzip -l tiles.zip | tail -5 >> tiles-list.txt
+          unzip -o -q tiles.zip -d t
+          find t -maxdepth 2 | head -30 > tree.txt
+          find t -iname "readme*" -exec cp {} tiles-README.txt \; || true
+          for z in 0 1 2 6; do echo "z$z: $(find t -path "*/$z/*" -name '*.png' | wc -l)"; done >> sizes.txt
+          find t -path "*/6/*" -name '*.png' | sed 's|.*/6/||' | awk -F/ '{print $1}' | sort -n | uniq | tr '\n' ' ' > z6-x.txt
+          echo >> z6-x.txt; find t -path "*/6/*" -name '*.png' | awk -F/ '{print $NF}' | sed 's/.png//' | sort -n | uniq | tr '\n' ' ' >> z6-x.txt
+          mkdir low && for z in 0 1 2; do d=$(find t -type d -name $z | head -1); cp -r "$d" low/$z; done
+          curl -sSL -o layers.zip "$L" && unzip -o -q layers.zip -d layers && find layers | head -30 > layers-tree.txt
+          find layers -iname "readme*" -exec cp {} layers-README.txt \; || true
+          find layers -iname "*transform*" -o -iname "*meta*" | head > layers-meta-files.txt
+          for f in $(find layers -iname "*transform*" -o -iname "*meta*.json" | head -3); do echo "== $f"; head -c 3000 "$f"; echo; done > layers-meta.txt
+          rm -rf t tiles.zip layers.zip layers
+      - name: Save
+        run: |
+          cd out
+          git init -q && git checkout -q -b probe-out
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "probe results"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
