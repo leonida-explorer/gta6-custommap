@@ -33,11 +33,20 @@ export function VehicleSubfilters(props: { kind: string }) {
   const setKeys = sets.map((s) => `${kind}|s:${s}`);
   const withSets = setNames.length > 0;
 
-  const apply = (keys: Iterable<string>) => {
+  const apply = (next: Iterable<string>) => {
+    const keys = new Set(next);
+    // Every type (or every set) off would leave the category on with nothing to show: switch the
+    // category off instead and clear its chips, so turning it on again shows all of it.
+    if (typeKeys.every((k) => keys.has(k)) || (withSets && setKeys.every((k) => keys.has(k)))) {
+      for (const k of [...typeKeys, ...setKeys]) keys.delete(k);
+      setHiddenKeys(keys);
+      app.showKinds([kind], false);
+      return;
+    }
     setHiddenKeys(keys);
-    // Ask the map to draw its pins again; the vehicle category is switched on if it was off.
-    if (!app.state.filters.kinds.has(kind)) app.showKinds([kind], true);
-    app.map()?.foundChanged();
+    // A new filters object makes the map redraw its pins and the In view list count again; the category
+    // is switched on if it was off.
+    app.setFilters({ kinds: new Set([...app.state.filters.kinds, kind]) });
   };
   const toggle = (key: string) => {
     const next = new Set(hidden());
