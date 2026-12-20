@@ -11,8 +11,8 @@ jobs:
       - name: Probe
         run: |
           mkdir out && cd out
-          Z=https://www.leonidapedia.wiki/media/downloads/maps/map-tiles-5f17dab198.zip
-          L=https://www.leonidapedia.wiki/media/downloads/data/map-layers-0121494c38.zip
+          Z=https://leonidapedia.wiki/media/downloads/maps/map-tiles-5f17dab198.zip
+          L=https://leonidapedia.wiki/media/downloads/data/map-layers-0121494c38.zip
           curl -sS -D zip-headers.txt -o /dev/null -H "Origin: https://leonida-explorer.github.io" -r 0-0 "$Z" || true
           curl -sS -X OPTIONS -D zip-preflight.txt -o /dev/null -H "Origin: https://leonida-explorer.github.io" -H "Access-Control-Request-Method: GET" "$Z" || true
           curl -sSL -o tiles.zip "$Z" && ls -la tiles.zip > sizes.txt
@@ -23,10 +23,13 @@ jobs:
           for z in 0 1 2 6; do echo "z$z: $(find t -path "*/$z/*" -name '*.png' | wc -l)"; done >> sizes.txt
           find t -path "*/6/*" -name '*.png' | sed 's|.*/6/||' | awk -F/ '{print $1}' | sort -n | uniq | tr '\n' ' ' > z6-x.txt
           echo >> z6-x.txt; find t -path "*/6/*" -name '*.png' | awk -F/ '{print $NF}' | sed 's/.png//' | sort -n | uniq | tr '\n' ' ' >> z6-x.txt
-          mkdir low && for z in 0 1 2; do d=$(find t -type d -name $z | head -1); cp -r "$d" low/$z; done
+          mkdir low && cp -r t/tiles/0 t/tiles/1 t/tiles/2 t/tiles/3 low/ && cp -r t/tiles/6/30 low/z6x30 && cp t/README.txt . && ls t/tiles/*/ | head -50 > levels.txt
+          curl -sS -D tile-headers.txt -o /dev/null -H "Origin: https://leonida-explorer.github.io" "https://leonidapedia.wiki/media/map-tiles/6/30/30.png" || true
+          curl -sS -D page-headers.txt -o page.html "https://leonidapedia.wiki/map" || true
+          grep -o '[a-z/._-]*tiles[a-z/._{}-]*' page.html | sort -u | head -20 > page-tile-urls.txt || true
           curl -sSL -o layers.zip "$L" && unzip -o -q layers.zip -d layers && find layers | head -30 > layers-tree.txt
           find layers -iname "readme*" -exec cp {} layers-README.txt \; || true
-          find layers -iname "*transform*" -o -iname "*meta*" | head > layers-meta-files.txt
+          cp layers/map.json map.json
           for f in $(find layers -iname "*transform*" -o -iname "*meta*.json" | head -3); do echo "== $f"; head -c 3000 "$f"; echo; done > layers-meta.txt
           rm -rf t tiles.zip layers.zip layers
       - name: Save
