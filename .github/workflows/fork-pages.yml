@@ -1,0 +1,60 @@
+name: Leonida (fork)
+
+# fork: builds the map and publishes it on this repository's GitHub Pages (gh-pages branch).
+# Once a week, and when started by hand with "sync", it first merges new data from the upstream
+# map (fbritoferreira/gta6), so new locations and screenshots arrive without any manual step.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      sync:
+        description: "Merge the newest upstream data first"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fork-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream
+        if: github.event_name == 'schedule' || inputs.sync
+        run: bash scripts/fork-sync.sh
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Only the map itself: no static location pages, wiki export or mobile files, which this fork
+      # does not use (they would add about 500 MB).
+      - name: Build
+        run: |
+          pnpm districts
+          pnpm validate
+          pnpm typecheck
+          pnpm exec vite build
+          touch dist/.nojekyll
+          du -sh dist
+
+      - name: Deploy
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          single-commit: true # keeps the branch at one copy of the site, well under the 1 GB limit

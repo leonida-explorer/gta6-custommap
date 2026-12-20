@@ -11,4 +11,5 @@ export const PREFIX: Record<Lang, string> = {
   "pt-BR": "pt-br/",
   pl: "pl/",
   ar: "ar/",
+  tr: "tr/", // fork
 };

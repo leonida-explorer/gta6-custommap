@@ -18,6 +18,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith("/sw.js")) return;
+  if (e.request.headers.has("x-offline")) return; // fork: the full download (src/offline.ts) fills the cache itself
   const p = url.pathname;
   e.respondWith(
     FRESH_FIRST.test(p) ? networkFirst(e.request) : p.includes("/assets/") ? cacheFirst(e.request) : staleWhileRevalidate(e),

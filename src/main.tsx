@@ -1,7 +1,9 @@
 // First: it may move progress from the old address before anything reads localStorage.
 import "./moved";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "./fonts.css"; // fork: self-hosted fonts
 import "./styles.css";
+import "./fork.css"; // fork: styles for the offline download row
 import { render } from "@solidjs/web";
 import { App } from "./App";
 import { loadData } from "./data";

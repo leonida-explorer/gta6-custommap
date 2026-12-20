@@ -4,6 +4,7 @@ import { useApp } from "../state";
 import { copy } from "../copy";
 import { t } from "../i18n";
 import { MoreMenu } from "./PanelFooter";
+import { OfflineDownload } from "./OfflineDownload"; // fork
 
 const STYLES: { value: Style; label: () => string }[] = [
   { value: "night", label: () => t("night") },
@@ -93,6 +94,8 @@ export function MapOptions() {
         >
           {t("shareProgress")}
         </button>
+        <hr />
+        <OfflineDownload />
       </div>
       <div class="menu more-menu" id="more-menu" popover>
         <MoreMenu />

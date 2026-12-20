@@ -1,4 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join, relative, sep } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import solid from "@solidjs/vite-plugin";
@@ -57,11 +59,42 @@ const assetIndex = (): Plugin => ({
   },
 });
 
+// fork: lists every built file with its size and a content hash in dist/offline-files.json, for the
+// "download everything for offline" button (src/offline.ts). Runs last, after public/ is copied.
+const offlineList = (): Plugin => ({
+  name: "offline-list",
+  apply: "build",
+  closeBundle: {
+    order: "post",
+    handler() {
+      const out = "dist";
+      const skip = new Set(["sw.js", "offline-files.json", "CNAME", ".nojekyll"]);
+      const files: [string, number, string][] = [];
+      const walk = (dir: string) => {
+        for (const name of readdirSync(dir).sort()) {
+          const full = join(dir, name);
+          const st = statSync(full);
+          if (st.isDirectory()) walk(full);
+          else {
+            const rel = relative(out, full).split(sep).join("/");
+            if (skip.has(rel) || rel.startsWith("pr-preview/")) continue;
+            const hash = createHash("sha1").update(readFileSync(full)).digest("base64url").slice(0, 12);
+            files.push([rel, st.size, hash]);
+          }
+        }
+      };
+      walk(out);
+      const total = files.reduce((n, f) => n + f[1], 0);
+      writeFileSync(join(out, "offline-files.json"), JSON.stringify({ total, files }));
+    },
+  },
+});
+
 // base './' keeps every URL relative, so one build works at the Pages root and under pr-preview/pr-<n>/.
 export default defineConfig({
   base: "./",
   define: { __REPO_URL__: JSON.stringify(REPO_URL) },
-  plugins: [solid(), assetIndex(), siteUrl()],
+  plugins: [solid(), assetIndex(), siteUrl(), offlineList()],
   build: { target: "es2022" },
   test: { include: ["src/**/*.test.ts", "scripts/**/*.test.ts"] },
 });

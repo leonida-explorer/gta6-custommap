@@ -10,6 +10,7 @@ import { pt } from "./i18n/pt.ts";
 import { ptBR } from "./i18n/pt-BR.ts";
 import { pl } from "./i18n/pl.ts";
 import { ar } from "./i18n/ar.ts";
+import { tr } from "./i18n/tr.ts"; // fork
 
 export const LANGS = {
   en: "English",
@@ -21,9 +22,10 @@ export const LANGS = {
   "pt-BR": "Português (Brasil)",
   pl: "Polski",
   ar: "العربية",
+  tr: "Türkçe", // fork
 } as const;
 export type Lang = keyof typeof LANGS;
-const DICTS: Record<Lang, Dict> = { en, ru, fr, de, es, pt, "pt-BR": ptBR, pl, ar };
+const DICTS: Record<Lang, Dict> = { en, ru, fr, de, es, pt, "pt-BR": ptBR, pl, ar, tr };
 const STORE_KEY = "lang";
 
 const isLang = (s: string | null | undefined): s is Lang => !!s && Object.hasOwn(LANGS, s);
@@ -57,7 +59,7 @@ function detect(): Lang {
   // An embed's ?lang= is the embedding site's choice, not the viewer's: it must not change the
   // language the map opens in when they visit it directly.
   if (isLang(param) && param !== stored && !params.has("embed")) remember(param);
-  return pickLang(param, stored, navigator.languages ?? [navigator.language]);
+  return pickLang(param, stored, ["tr"]); // fork: Turkish unless a language was picked in the menu
 }
 
 function remember(l: Lang) {

@@ -22,6 +22,7 @@ const HREFLANG: Record<Lang, string> = {
   "pt-BR": "pt-BR",
   pl: "pl",
   ar: "ar",
+  tr: "tr", // fork
 };
 
 export type PageLang = {
