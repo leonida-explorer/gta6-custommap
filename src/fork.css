@@ -105,3 +105,13 @@
   color: var(--teal);
   text-decoration: none;
 }
+
+/* fork: the category tab row scrolls sideways. Its own scrollbar is hidden (upstream); instead a thin bar
+   along the bottom shows where the row is (src/forkUi.ts sets the size and place). */
+.tabs.fork-scrolls {
+  background-image: linear-gradient(rgba(245, 239, 230, 0.45), rgba(245, 239, 230, 0.45));
+  background-repeat: no-repeat;
+  background-size: var(--fork-thumb-w, 0) 3px;
+  background-position: var(--fork-thumb-x, 0) 100%;
+  background-origin: padding-box;
+}

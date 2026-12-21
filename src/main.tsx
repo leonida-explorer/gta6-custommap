@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./fonts.css"; // fork: self-hosted fonts
 import "./styles.css";
 import "./fork.css"; // fork: styles for the offline download row
+import "./forkUi"; // fork: tab row scrolling
 import { render } from "@solidjs/web";
 import { App } from "./App";
 import { loadData } from "./data";
