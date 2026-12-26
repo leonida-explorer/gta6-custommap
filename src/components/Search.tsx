@@ -5,26 +5,44 @@ import type { Data, Item } from "../data";
 import { SearchIcon } from "./icons";
 import { t } from "../i18n";
 import { MOD } from "../shortcuts";
+import { clearSearch, findOnly, query, setSearch } from "../searchOnly"; // fork: results only on the map
+import { SEARCH_TEXT } from "./SearchPill"; // fork
 
 export type Option = { id: string; label: string; detail?: string; icon?: string; pin?: boolean; run: () => void };
 export type Group = { key: "districts" | "categories" | "locations"; name: string; options: Option[] };
 
+const categoryText = (data: Data) => (kind: string) => `${data.catBy[kind].name} ${data.catBy[kind].orig}`;
 // One index for both search boxes, built on the first search rather than at load.
 const indexes = new WeakMap<Data, ReturnType<typeof buildIndex<Item>>>();
 const indexFor = (data: Data) => {
   let index = indexes.get(data);
   if (!index) {
-    index = buildIndex(data.items, (kind) => `${data.catBy[kind].name} ${data.catBy[kind].orig}`);
+    index = buildIndex(data.items, categoryText(data));
     indexes.set(data, index);
   }
   return index;
 };
 
+const LISTED = 30;
+const matches = (data: Data, text: string) =>
+  text.trim() ? findOnly(indexFor(data), text, categoryText(data)) : undefined;
+
 /** Search results as groups of options, shared by the panel's search and the ⌘K box. */
-export function searchGroups(app: AppState, query: Accessor<string>) {
+export function searchGroups(app: AppState, query: Accessor<string>, sameAsMap = false) {
   const districts = app.data.districts.map((d) => d.name);
   const categories = app.data.shownKinds.map((k) => ({ kind: k.key, name: k.name, alt: k.orig }));
-  const results = createMemo(() => search(query().trim() ? indexFor(app.data) : [], query(), districts, categories));
+  const results = createMemo(() => {
+    const r = search(query().trim() ? indexFor(app.data) : [], query(), districts, categories);
+    // fork: the panel lists exactly what its search leaves on the map
+    const only = sameAsMap ? matches(app.data, query()) : undefined;
+    if (!only) return r;
+    return {
+      ...r,
+      items: only.items.slice(0, LISTED),
+      more: Math.max(0, only.items.length - LISTED),
+      fuzzy: only.fuzzy,
+    };
+  });
   const groups = createMemo((): Group[] => {
     const r = results();
     return [
@@ -78,9 +96,15 @@ export function searchGroups(app: AppState, query: Accessor<string>) {
  */
 export function Search() {
   const app = useApp();
-  const [query, setQuery] = createSignal("");
+  const setQuery = (text: string) => {
+    if (!text) return clearSearch();
+    setSearch(text, () => {
+      const only = matches(app.data, text);
+      return only && new Set(only.items.map((it) => it.id));
+    });
+  };
   const [active, setActive] = createSignal(0);
-  const { results, groups } = searchGroups(app, query);
+  const { results, groups } = searchGroups(app, query, true);
 
   const options = createMemo(() => groups().flatMap((g) => g.options));
   const searching = () => query().trim().length >= 2;
@@ -127,6 +151,14 @@ export function Search() {
           {MOD} K
         </kbd>
       </div>
+      <Show when={searching() && results().items.length > 0}>
+        <p class="result-note search-only" role="status">
+          <span>{SEARCH_TEXT.only.replace("{n}", String(results().items.length + results().more))}</span>
+          <button type="button" onClick={clearSearch}>
+            {SEARCH_TEXT.clear}
+          </button>
+        </p>
+      </Show>
       <Show when={results().fuzzy && options().length > 0}>
         <p class="result-note" role="status">
           {t("fuzzyNote", { query: query().trim() })}

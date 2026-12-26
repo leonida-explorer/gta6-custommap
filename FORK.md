@@ -15,3 +15,7 @@ görseller o projeden gelir (CC BY 4.0). Bu kopyada değişenler:
 
 Kendi eklenen dosyalar `fork:` yorumuyla işaretli; ana projeden gelen dosyalardaki değişiklikler birkaç satırla sınırlı,
 böylece güncellemeler çakışmadan birleşir.
+
+## Search shows only its results
+
+While the panel's search box has text, the map draws only the matching locations and ignores every filter; clearing the box restores the view. The logic is in `src/searchOnly.ts`, and the pill shown when the panel is closed is `src/components/SearchPill.tsx`.

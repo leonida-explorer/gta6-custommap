@@ -2,6 +2,7 @@ import { createEffect, untrack } from "solid-js";
 import { useApp } from "../state";
 import { Brand } from "./Brand";
 import { Search } from "./Search";
+import { SearchPill } from "./SearchPill"; // fork
 import { MapOptions } from "./MapOptions";
 import { CategoryList } from "./CategoryList";
 import { InView } from "./InView";
@@ -35,6 +36,7 @@ export function Panel() {
         </div>
         <PanelFooter />
       </aside>
+      <SearchPill />
       <button
         type="button"
         class="side-toggle"

@@ -1,6 +1,7 @@
 // The map itself: MapLibre GL, drawn on the GPU and driven imperatively. The Solid UI talks to it
 // through the controller createMap() returns; nothing in here knows about Solid.
 import { subVisible } from "./vehicleTypes"; // fork: vehicle sub-filters
+import { activeSearch } from "./searchOnly"; // fork: search results only
 import { GAME_TILE_URL } from "./gameMap"; // fork: the game's pause map as a base map
 import {
   AttributionControl,
@@ -310,6 +311,9 @@ export async function createMap(o: MapOptions) {
   const inDistrict = (it: Item, f: Filters) => !f.district || it.district === f.district;
   const inEdition = (it: Item, f: Filters) => !(f.hideUltimate && it.edition === "ultimate");
   const visible = (it: Item) =>
+    activeSearch()?.has(it.id) ?? // fork: a search overrides every filter
+    shownByFilters(it);
+  const shownByFilters = (it: Item) =>
     filters.kinds.has(it.kind) &&
     subVisible(it) &&
     inDistrict(it, filters) &&
@@ -990,6 +994,7 @@ export async function createMap(o: MapOptions) {
             x.kind === it.kind &&
             x.id !== it.id &&
             !o.isFound(x.id) &&
+            (activeSearch()?.has(x.id) ?? true) &&
             subVisible(x) &&
             inDistrict(x, filters) &&
             inEdition(x, filters),
@@ -1002,9 +1007,12 @@ export async function createMap(o: MapOptions) {
     focus(id: string) {
       const it = byId.get(id);
       if (!it) return;
-      if (!filters.kinds.has(it.kind)) filters = { ...filters, kinds: new Set([...filters.kinds, it.kind]) };
-      if (!inDistrict(it, filters)) filters = { ...filters, district: undefined };
-      if (!inEdition(it, filters)) filters = { ...filters, hideUltimate: false };
+      // fork: during a search the pin is on the map already; leave the filters as they were
+      const searched = activeSearch()?.has(id);
+      if (!searched && !filters.kinds.has(it.kind))
+        filters = { ...filters, kinds: new Set([...filters.kinds, it.kind]) };
+      if (!searched && !inDistrict(it, filters)) filters = { ...filters, district: undefined };
+      if (!searched && !inEdition(it, filters)) filters = { ...filters, hideUltimate: false };
       render();
       map.jumpTo({ center: at.get(id)!, zoom: Math.max(map.getZoom(), toMapZoom(4)) });
       // Keyboard and screen-reader users land inside the popup, on its first action.
@@ -1021,11 +1029,12 @@ export async function createMap(o: MapOptions) {
         c = lngLatToUnits(map.getCenter());
       const shown = items.filter(
         (it) =>
-          f.kinds.has(it.kind) &&
-          subVisible(it) &&
-          inDistrict(it, f) &&
-          inEdition(it, f) &&
-          !(f.hideFound && o.isFound(it.id)) &&
+          (activeSearch()?.has(it.id) ??
+            (f.kinds.has(it.kind) &&
+              subVisible(it) &&
+              inDistrict(it, f) &&
+              inEdition(it, f) &&
+              !(f.hideFound && o.isFound(it.id)))) &&
           it.x >= nw.x &&
           it.x <= se.x &&
           it.y >= nw.y &&
@@ -1074,6 +1083,19 @@ export async function createMap(o: MapOptions) {
             0.1,
           ),
           { padding: fitPadding(), duration: REDUCED_MOTION ? 0 : 500 },
+        );
+    },
+    /** fork: draws the search's locations only and fits the view to them; none ends the search. */
+    showSearch(ids: string[]) {
+      render();
+      const its = ids.map((id) => byId.get(id)).filter((it) => !!it);
+      if (its.length)
+        map.fitBounds(
+          boundsOf(
+            its.map((it) => [it.x, it.y]),
+            0.1,
+          ),
+          { padding: fitPadding(40), maxZoom: toMapZoom(3), duration: REDUCED_MOTION ? 0 : 500 },
         );
     },
     view(): View {

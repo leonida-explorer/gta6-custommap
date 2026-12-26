@@ -27,6 +27,7 @@ export const normalize = (s: string) =>
   s
     .replace(/ß/g, "ss")
     .replace(/ł/gi, "l")
+    .replace(/ı/g, "i") // fork: Turkish dotless i
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
     .normalize("NFD")
     .replace(/[\p{M}\u0640]/gu, "") // combining marks (accents, Arabic vowel marks) and tatweel
@@ -36,7 +37,7 @@ export const normalize = (s: string) =>
     .replace(/[^a-z0-9а-я\u0621-\u064a]+/g, " ")
     .trim();
 
-type Entry<T> = { it: T; name: string; text: string };
+export type Entry<T> = { it: T; name: string; text: string };
 
 export function buildIndex<T extends Searchable>(items: T[], categoryName: (kind: string) => string) {
   return items.map((it): Entry<T> => ({
@@ -60,7 +61,7 @@ export function buildIndex<T extends Searchable>(items: T[], categoryName: (kind
 }
 
 /** Lower is better: the name starts with the query, then a name word does, then the name has it, then anything else. */
-function rank(name: string, query: string, words: string[], fuzzy: boolean) {
+export function rank(name: string, query: string, words: string[], fuzzy: boolean) {
   if (name.startsWith(query)) return 0;
   if (words.every((w) => name.split(" ").some((n) => n.startsWith(w)))) return 1;
   if (words.every((w) => has(name, w, fuzzy))) return 2;
@@ -90,7 +91,7 @@ export function distance(a: string, b: string, max: number) {
  * A query word that is in the text, or, when fuzzy, one or two typos away from the start of a word in it
  * ("hiden" finds "hidden", "wank" finds "waink"). Words under 4 letters must match exactly.
  */
-function has(text: string, w: string, fuzzy: boolean, near = new Map<string, boolean>()) {
+export function has(text: string, w: string, fuzzy: boolean, near = new Map<string, boolean>()) {
   if (text.includes(w)) return true;
   if (!fuzzy || w.length < 4) return false;
   const max = w.length < 7 ? 1 : 2;

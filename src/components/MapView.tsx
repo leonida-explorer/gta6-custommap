@@ -1,5 +1,6 @@
 import { createEffect, onSettled, untrack } from "solid-js";
 import { createMap } from "../map";
+import { onSearchChange } from "../searchOnly"; // fork
 import { useApp } from "../state";
 import { t } from "../i18n";
 
@@ -32,6 +33,7 @@ export function MapView() {
       panelWidth: () => (untrack(() => app.state.panel.open) && innerWidth >= 800 ? 402 : 0),
     }).then((map) => {
       app.setMap(() => map);
+      onSearchChange((ids) => map.showSearch(ids)); // fork
       el.dataset.ready = ""; // lets tests (and anything else) wait until pins and handlers exist
       const pending = app.takePendingFocus();
       if (pending) app.focus(pending, map);

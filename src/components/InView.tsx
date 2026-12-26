@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import type { Item } from "../data";
+import { searchIds } from "../searchOnly"; // fork
 import { useApp } from "../state";
 import { ChevronIcon } from "./icons";
 import { t } from "../i18n";
@@ -14,6 +15,7 @@ export function InView() {
   const app = useApp();
   const list = createMemo(() => {
     app.moves();
+    void searchIds(); // fork: a search narrows the map
     void app.state.found; // the map hides found ones itself
     return app.map()?.inView(app.filters(), LIMIT) ?? { total: 0, items: [] as Item[] };
   });

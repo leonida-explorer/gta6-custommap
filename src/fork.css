@@ -115,3 +115,45 @@
   background-position: var(--fork-thumb-x, 0) 100%;
   background-origin: padding-box;
 }
+
+/* fork: a search narrows the map to its results (src/searchOnly.ts). */
+.search-only {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+}
+.search-only button {
+  border: 0;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 32px;
+}
+.search-pill {
+  position: fixed;
+  z-index: 1000;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 60vw;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--gulf);
+  color: var(--bone);
+  font: inherit;
+  cursor: pointer;
+}
+.search-pill bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

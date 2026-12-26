@@ -3,6 +3,7 @@ import type { Data, Item } from "./data";
 import type { GuideMark, MapController } from "./map";
 import { readUrl, writeUrl, type Filters } from "./url";
 import { storage } from "./storage";
+import { activeSearch, clearSearch, flushSearch } from "./searchOnly"; // fork
 import { lang } from "./i18n";
 import { createGuideStore } from "./guideState";
 import { decodeProgress, encodeProgress, trackableIds, type Decoded } from "./progress";
@@ -85,7 +86,12 @@ export function createAppState(data: Data) {
     });
     storage.set("found", [...found]);
   };
-  const showKinds = (keys: string[], on: boolean) =>
+  // fork: picking a category or district by hand ends a search, which would otherwise hide the pick
+  const showKinds = (keys: string[], on: boolean) => {
+    clearSearch();
+    switchKinds(keys, on);
+  };
+  const switchKinds = (keys: string[], on: boolean) =>
     setState((s) => {
       const kinds = new Set(s.filters.kinds);
       for (const key of keys) {
@@ -113,11 +119,18 @@ export function createAppState(data: Data) {
   function focus(id: string, readyMap?: MapController) {
     const it = itemById.get(data.merged.get(id) ?? id);
     if (!it) return;
-    showKinds([it.kind], true);
+    // fork: a search result is shown whatever the filters say, so they stay as they were
+    flushSearch();
+    const searched = !!activeSearch()?.has(it.id);
+    if (!searched) {
+      clearSearch();
+      switchKinds([it.kind], true);
+    }
     setState((s) => {
+      if (isPhone()) s.panel.open = false;
+      if (searched) return;
       if (it.district !== s.filters.district) s.filters.district = undefined;
       if (it.edition === "ultimate") s.filters.hideUltimate = false;
-      if (isPhone()) s.panel.open = false;
     });
     // readyMap: the caller just set the map; Solid 2 batches writes, so map() would still be stale.
     const ready = readyMap ?? untrack(map);
@@ -239,10 +252,12 @@ export function createAppState(data: Data) {
       }),
     showKinds,
     /** Changes some filters, as the Options menu and the ⌘K box do. */
-    setFilters: (change: Partial<Filters>) =>
+    setFilters: (change: Partial<Filters>) => {
+      if (change.kinds || "district" in change) clearSearch(); // fork
       setState((s) => {
         Object.assign(s.filters, change);
-      }),
+      });
+    },
     /** Whether the 100% checklist is on: just the categories the in-game completion list counts, found ones hidden. */
     checklist() {
       const ck = data.completionKinds;
@@ -250,13 +265,16 @@ export function createAppState(data: Data) {
         state.filters.hideFound && state.filters.kinds.size === ck.length && ck.every((k) => state.filters.kinds.has(k))
       );
     },
-    setChecklist: (on: boolean) =>
+    setChecklist: (on: boolean) => {
+      clearSearch(); // fork
       setState((s) => {
         s.filters.kinds = new Set(on ? data.completionKinds : data.defaultKinds);
         s.filters.hideFound = on;
-      }),
+      });
+    },
     /** Shows only one category and fits the map to it. */
     showOnly(kind: string) {
+      clearSearch(); // fork
       setState((s) => {
         s.filters.kinds = new Set([kind]);
         if (isPhone()) s.panel.open = false;
@@ -265,6 +283,7 @@ export function createAppState(data: Data) {
     },
     /** Shows only the locations inside one district and flies to it. */
     showDistrict(name: string) {
+      clearSearch(); // fork
       setState((s) => {
         s.filters.district = name;
         if (isPhone()) s.panel.open = false;
