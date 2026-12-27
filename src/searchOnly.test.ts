@@ -9,6 +9,7 @@ const index = buildIndex(
     { id: "b", kind: "vehicle", name: "Grotti Cheetah", description: "Next to an Infernus" },
     { id: "c", kind: "watch", name: "Crowex Ambassador" },
     { id: "d", kind: "fish", name: "Lake spot", district: "Hamlet" },
+    { id: "g", kind: "safehouse", name: "Domestic Timbers", type: "Garage", l10n: { type: "Garaj" } },
   ],
   cat,
 );
@@ -25,4 +26,9 @@ test("nothing found is an empty list, no query is undefined", () => {
 test("Turkish dotless i matches i", () => {
   expect(normalize("Balık")).toBe("balik");
   expect(ids("balik")).toEqual(["d"]);
+});
+
+test("a type finds everything of that type", () => {
+  expect(ids("garaj")).toEqual(["g"]);
+  expect(ids("garage")).toEqual(["g"]);
 });

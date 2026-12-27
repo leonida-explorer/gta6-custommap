@@ -67,9 +67,11 @@ export function findOnly<T extends Searchable>(index: Entry<T>[], raw: string, c
     }
     return hit;
   };
+  // "garaj" or "garage" also finds the garages without the word in their name (Domestic Timbers)
+  const isType = (it: T) => [it.type, it.l10n?.type].some((x) => x && normalize(x) === q);
   const near = new Map(words.map((w) => [w, new Map<string, boolean>()]));
   const tries: [boolean, (e: Entry<T>) => boolean][] = [
-    [false, (e) => words.every((w) => e.name.includes(w)) || inKind(e.it.kind)],
+    [false, (e) => words.every((w) => e.name.includes(w)) || inKind(e.it.kind) || isType(e.it)],
     [false, (e) => words.every((w) => e.text.includes(w))],
     [true, (e) => words.every((w) => has(e.name, w, true, near.get(w)))],
     [true, (e) => words.every((w) => has(e.text, w, true, near.get(w)))],

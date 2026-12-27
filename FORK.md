@@ -19,3 +19,7 @@ böylece güncellemeler çakışmadan birleşir.
 ## Search shows only its results
 
 While the panel's search box has text, the map draws only the matching locations and ignores every filter; clearing the box restores the view. The logic is in `src/searchOnly.ts`, and the pill shown when the panel is closed is `src/components/SearchPill.tsx`.
+
+## Garage notes
+
+Garage popups show when each garage can be had, until when, and how, in Turkish. The text is in `src/garageNotes.ts`, keyed by location id; other languages keep the synced description.

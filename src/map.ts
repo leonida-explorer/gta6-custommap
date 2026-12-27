@@ -1,6 +1,7 @@
 // The map itself: MapLibre GL, drawn on the GPU and driven imperatively. The Solid UI talks to it
 // through the controller createMap() returns; nothing in here knows about Solid.
 import { subVisible } from "./vehicleTypes"; // fork: vehicle sub-filters
+import { garageHtml } from "./garageNotes"; // fork: how to get each garage
 import { activeSearch } from "./searchOnly"; // fork: search results only
 import { GAME_TILE_URL } from "./gameMap"; // fork: the game's pause map as a base map
 import {
@@ -683,6 +684,8 @@ export async function createMap(o: MapOptions) {
 
   /** The description's prose, a stunt jump's challenge, then its labelled facts (take value, security...) as rows. */
   function describe(it: Item) {
+    const garage = garageHtml(it); // fork
+    if (garage) return garage;
     if (!it.description) return "";
     const { text, facts } = splitFacts(it.description);
     const label = o.data.factLabel("Challenge");
